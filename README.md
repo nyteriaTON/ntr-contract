@@ -1,89 +1,63 @@
-# NyteriaTON (NTR) Jetton Smart Contract
+# NTR token contract
 
-NyteriaTON (NTR) is a Jetton token on the TON blockchain, built on the [TEP-74](https://github.com/ton-blockchain/TEPs/blob/master/text/0074-jettons-standard.md) standard.
+FunC source code for the NyteriaTON (NTR) jetton on TON.
 
-## Contract Details
+Standard [TEP-74](https://github.com/ton-blockchain/TEPs/blob/master/text/0074-jettons-standard.md) implementation, no modifications.
 
-| Parameter | Value |
+## Contract
+
+| | |
 |---|---|
-| **Token Name** | NyteriaTON |
-| **Symbol** | NTR |
-| **Total Supply** | 1,000,000,000 NTR |
-| **Decimals** | 9 |
-| **Standard** | TEP-74 (Jetton) |
-| **Blockchain** | TON (The Open Network) |
-| **Jetton Master** | `EQDq-5duCCE7Txjka0t6mGR8VYFi5BYSP_q6KyGE9g0r8Q1I` |
+| Address | `EQDq-5duCCE7Txjka0t6mGR8VYFi5BYSP_q6KyGE9g0r8Q1I` |
+| Supply | 1,000,000,000 NTR |
+| Decimals | 9 |
+| Verified | [verifier.ton.org](https://verifier.ton.org/EQDq-5duCCE7Txjka0t6mGR8VYFi5BYSP_q6KyGE9g0r8Q1I) |
 
-## View on Explorers
-
-- [TonViewer](https://tonviewer.com/EQDq-5duCCE7Txjka0t6mGR8VYFi5BYSP_q6KyGE9g0r8Q1I)
-- [Tonscan](https://tonscan.org/address/EQDq-5duCCE7Txjka0t6mGR8VYFi5BYSP_q6KyGE9g0r8Q1I)
+[TonViewer](https://tonviewer.com/EQDq-5duCCE7Txjka0t6mGR8VYFi5BYSP_q6KyGE9g0r8Q1I) · [Tonscan](https://tonscan.org/address/EQDq-5duCCE7Txjka0t6mGR8VYFi5BYSP_q6KyGE9g0r8Q1I)
 
 ## Tokenomics
 
-| Allocation | Amount | Share |
+| Allocation | NTR | % |
 |---|---|---|
-| Founder | 200,000,000 NTR | 20% |
-| Staking Pool | 400,000,000 NTR | 40% |
-| Team & Development | 150,000,000 NTR | 15% |
-| Liquidity | 100,000,000 NTR | 10% |
-| Reserve | 150,000,000 NTR | 15% |
-| **Total** | **1,000,000,000 NTR** | **100%** |
+| Founder | 200,000,000 | 20 |
+| Staking pool | 400,000,000 | 40 |
+| Team & dev | 150,000,000 | 15 |
+| Liquidity | 100,000,000 | 10 |
+| Reserve | 150,000,000 | 15 |
 
-## Source Code
-
-The contract is based on the official [TON Jetton standard implementation](https://github.com/ton-blockchain/token-contract) with no modifications.
-
-### Contract Structure
+## Files
 
 ```
 contracts/
-  jetton-minter.fc       # Jetton Master (Minter) contract
-  jetton-wallet.fc       # Jetton Wallet contract
+  jetton-minter.fc          -- minter (master)
+  jetton-wallet.fc          -- wallet
   imports/
-    op-codes.fc          # Operation codes (TEP-74)
-    params.fc            # Workchain parameters
-    jetton-utils.fc      # Utility functions for wallet address calculation
+    op-codes.fc             -- opcodes
+    params.fc               -- workchain params
+    jetton-utils.fc         -- address calc helpers
 ```
 
-### Compilation
+Based on [ton-blockchain/token-contract](https://github.com/ton-blockchain/token-contract).
 
-The contract was compiled using the standard TON FunC compiler:
+## Build
 
 ```
-Jetton Minter: jetton-minter.fc + imports/op-codes.fc + imports/params.fc + imports/jetton-utils.fc
-Jetton Wallet: jetton-wallet.fc + imports/op-codes.fc + imports/params.fc + imports/jetton-utils.fc
+func -o output.fif -SPA jetton-minter.fc imports/stdlib.fc jetton-utils.fc params.fc op-codes.fc
 ```
+
+Compiler: func 0.4.1
 
 ## Metadata
 
-Token metadata is stored off-chain at:
 ```
 https://app.nyteria.com/metadata/ntr.json
 ```
 
-## Security
-
-- The contract uses the unmodified, audited standard TON Jetton implementation
-- No backdoors, hidden functions, or custom modifications
-- Source code is fully open and verifiable
-- Contract can be verified on [verifier.ton.org](https://verifier.ton.org)
-
-## What is NyteriaTON?
-
-NyteriaTON is a staking rewards token on the TON blockchain. Users stake TON and earn NTR tokens as rewards. The platform provides:
-
-- Staking rewards in NTR
-- Referral system
-- Leaderboard
-- Auto-payout system
-
 ## Links
 
-- Website: [nyteria.com](https://nyteria.com)
-- App: [app.nyteria.com](https://app.nyteria.com)
-- Metadata: [ntr.json](https://app.nyteria.com/metadata/ntr.json)
+- [nyteria.com](https://nyteria.com)
+- [app.nyteria.com](https://app.nyteria.com)
 
 ## License
 
-MIT License - see [LICENSE](LICENSE) for details.
+MIT
